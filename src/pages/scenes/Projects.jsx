@@ -125,7 +125,8 @@ const Projects = () => {
           />
           <Project
             title="Project 7"
-            overlayMessage="Custom message for Project 7"
+            overlayMessage="AI-Powered Indian Legal Assistant"
+            overlayLink="https://github.com/Om-Khairnar/Indian-Legal-Information-Assistant"
           />
           <div
             className="flex justify-center text-center items-center p-10 bg-blue
