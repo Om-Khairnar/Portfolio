@@ -51,7 +51,7 @@ const SocialMediaIcons = () => {
         rel="noreferrer"
       >
         <Image
-          alt="instagram-link"
+          alt="leetcode-link"
           src="/assets/leetcode.png"
           width={40}
           height={40}
@@ -65,7 +65,7 @@ const SocialMediaIcons = () => {
         rel="noreferrer"
       >
         <Image
-          alt="Github-link"
+          alt="github-link"
           src="/assets/github.png"
           width={40}
           height={40}

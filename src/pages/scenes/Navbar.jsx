@@ -79,7 +79,7 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }) => {
               <button onClick={() => setIsMenuToggled(!isMenuToggled)}>
                 <Image
                   alt="close-icon"
-                  src="../assets/close-icon.svg"
+                  src="/assets/close-icon.svg"
                   width={30}
                   height={30}
                 />

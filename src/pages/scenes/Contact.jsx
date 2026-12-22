@@ -65,8 +65,6 @@ const Contact = () => {
             <a
               className="hover:opacity-50 transition-duration-500 flex items-center"
               href="mailto:om.khairnar175@gmail.com"
-              target="_blank"
-              rel="noreferrer"
             >
               <Image
                 alt="mail-link"

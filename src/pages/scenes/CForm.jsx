@@ -8,7 +8,7 @@ function CForm() {
   }
   return (
     <div>
-      <form target="_blank" onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit}>
       <input
         className="w-full bg-blue font-semibold placeholder-opaque-black p-3"
         id="name"
