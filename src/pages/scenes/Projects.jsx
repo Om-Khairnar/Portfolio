@@ -48,7 +48,7 @@ const ProjectCard = ({ title, description, tech, demoLink, githubLink, projectNu
         </div>
       </div>
       <div className="p-4">
-        <p className="text-grey text-xs mb-3 line-clamp-2">{description}</p>
+        <p className="text-grey text-xs mb-3">{description}</p>
         <div className="flex flex-wrap gap-2 mb-4">
           {tech.map((t, i) => <TechBadge key={i} tech={t} />)}
         </div>
