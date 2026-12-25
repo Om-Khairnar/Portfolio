@@ -1,115 +1,200 @@
 import Image from "next/image";
 import LineGradient from "../components/LineGradient";
-import useMediaQuery from "../hooks/useMediaQuery";
 import { motion } from "framer-motion";
-import styles from "./Skill.module.css";
 
-const MySkills = () => {
-  const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
-  const images = [
-    "/assets/lang/c.png",
-    "/assets/lang/c++.png",
-    "/assets/lang/java.png",
-    "/assets/lang/html.png",
-    "/assets/lang/css.png",
-    "/assets/lang/tailwind.png",
-    "/assets/lang/bootstrap.png",
-    "/assets/lang/javascript.png",
-    "/assets/lang/react.png",
-    "/assets/lang/angular.png",
-    "/assets/lang/nextjs.png",
-    "/assets/lang/typescript.png",
-    "/assets/lang/git.png",
-    "/assets/lang/github copy.png",
-    "/assets/lang/node.png",
-    "/assets/lang/amazon.png",
-    "/assets/lang/firebase.png",
-    "/assets/lang/mysql.png",
-  ];
-  const titles = [
-    "C",
-    "C++",
-    "Java",
-    "HTML",
-    "CSS",
-    "Tailwind CSS",
-    "bootstrap",
-    "JavaScript",
-    "React.js",
-    "Angular",
-    "Next.js",
-    "TypeScript",
-    "Git",
-    "GitHub",
-    "Node.js",
-    "AWS",
-    "Firebase",
-    "MySql",
-  ];
-  return (
-    <section id="skills" className="pt-10 pb-24">
-      {/* HEADER AND IMAGE SECTION */}
-      <div className="md:flex md:justify-between md:gap-16 mt-10">
-        <motion.div
-          className="md:w-1/3"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5 }}
-          variants={{
-            hidden: { opacity: 0, x: -50 },
-            visible: { opacity: 1, x: 0 },
-          }}
-        >
-          <p className="font-playfair font-semibold text-4xl mb-5">
-            MY <span className="text-red">SKILLS</span>
-          </p>
-          <LineGradient width="w-1/3" />
-          <p className="mt-10 mb-7">
-            Discover the range of skills I possess. From programming languages
-            to development tools, explore what I bring to the table.
-          </p>
-        </motion.div>
+// Skills data organized by categories
+const skillsByCategory = [
+  {
+    category: "Programming Languages",
+    skills: [
+      { name: "C", logo: "/assets/lang/c.png", level: 90 },
+      { name: "C++", logo: "/assets/lang/c++.png", level: 85 },
+      { name: "Java", logo: "/assets/lang/java.png", level: 80 },
+      { name: "JavaScript", logo: "/assets/lang/javascript.png", level: 95 },
+      { name: "TypeScript", logo: "/assets/lang/typescript.png", level: 90 },
+    ],
+  },
+  {
+    category: "Frontend",
+    skills: [
+      { name: "HTML", logo: "/assets/lang/html.png", level: 95 },
+      { name: "CSS", logo: "/assets/lang/css.png", level: 95 },
+      { name: "Tailwind CSS", logo: "/assets/lang/tailwind.png", level: 90 },
+      { name: "Bootstrap", logo: "/assets/lang/bootstrap.png", level: 85 },
+      { name: "React.js", logo: "/assets/lang/react.png", level: 95 },
+      { name: "Angular", logo: "/assets/lang/angular.png", level: 85 },
+      { name: "Next.js", logo: "/assets/lang/nextjs.png", level: 95 },
+    ],
+  },
+  {
+    category: "Backend & Tools",
+    skills: [
+      { name: "Node.js", logo: "/assets/lang/node.png", level: 90 },
+      { name: "Git", logo: "/assets/lang/git.png", level: 95 },
+      { name: "GitHub", logo: "/assets/lang/github copy.png", level: 95 },
+    ],
+  },
+  {
+    category: "Databases",
+    skills: [
+      { name: "MySQL", logo: "/assets/lang/mysql.png", level: 85 },
+      { name: "Firebase", logo: "/assets/lang/firebase.png", level: 90 },
+    ],
+  },
+  {
+    category: "Cloud",
+    skills: [
+      { name: "AWS", logo: "/assets/lang/amazon.png", level: 85 },
+    ],
+  },
+];
 
-        <div className="mt-16 md:mt-0">
-          {isAboveMediumScreens ? (
-            <div
-              className="relative z-0 ml-20 before:absolute before:-top-10 before:-left-10
-                  before:w-full before:h-full before:border-2 before:border-blue before:z-[-1]"
-            >
-              <Image
-                alt="skills"
-                className="z-10"
-                src="/assets/skills-image.png"
-                width={600}
-                height={400}
-              />
-            </div>
-          ) : (
-            <Image
-              alt="skills"
-              className="z-10"
-              src="/assets/skills-image.png"
-              width={600}
-              height={400}
-            />
-          )}
+// Skill Card Component
+const SkillCard = ({ skill, index }) => (
+  <motion.div
+    className="group relative bg-deep-blue/50 backdrop-blur-sm rounded-xl p-4 flex items-center gap-3 hover:bg-deep-blue/80 transition-all duration-300"
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ duration: 0.4, delay: index * 0.05 }}
+    whileHover={{ scale: 1.03 }}
+  >
+    <div className="relative w-12 h-12 rounded-lg overflow-hidden border-2 border-yellow/20 group-hover:border-yellow/40 transition-all duration-300">
+      <Image src={skill.logo} alt={skill.name} fill sizes="48px" />
+    </div>
+    <div className="flex-1">
+      <h3 className="font-playfair font-semibold text-white text-sm group-hover:text-yellow transition-colors duration-300">
+        {skill.name}
+      </h3>
+      <div className="mt-1">
+        <div className="h-1.5 bg-deep-blue/60 rounded-full overflow-hidden">
+          <motion.div
+            className="h-full bg-gradient-to-r from-yellow to-orange rounded-full"
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.level}%` }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 1, delay: 0.5 + index * 0.05 }}
+          />
         </div>
       </div>
-      <div className="flex justify-center flex-wrap gap-4 mt-4">
-        {/* Render images from the images array */}
-        {images.map((image, index) => (
-          <div key={index} className="flex flex-col items-center">
-            <Image
-              src={image}
-              width={100}
-              height={100}
-              alt={`Image ${index + 1}`}
-              priority={true}
-            />
-            <h6 className="text-center gap-4 mt-4 ">{titles[index]}</h6>{" "}
-            {/* Access corresponding title */}
-          </div>
+    </div>
+  </motion.div>
+);
+
+// Category icons mapping
+const getCategoryIcon = (categoryName) => {
+  const icons = {
+    "Programming Languages": "💻",
+    "Frontend": "🎨",
+    "Backend & Tools": "⚙️",
+    "Databases": "🗄️",
+    "Cloud": "☁️",
+  };
+  return icons[categoryName] || "✨";
+};
+
+// Category Section Component
+const CategorySection = ({ category, index }) => (
+  <motion.div
+    className="mb-12"
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, amount: 0.3 }}
+    variants={{
+      hidden: { opacity: 0, y: 30 },
+      visible: { opacity: 1, y: 0 },
+    }}
+    transition={{ duration: 0.6, delay: index * 0.15 }}
+  >
+    <div className="flex items-center gap-4 mb-6">
+      <motion.div
+        className="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-r from-yellow to-red"
+        initial={{ scale: 0, rotate: -15 }}
+        whileInView={{ scale: 1, rotate: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
+      >
+        <span className="text-2xl">{getCategoryIcon(category.category)}</span>
+      </motion.div>
+      <h3 className="font-playfair font-bold text-2xl text-white">
+        {category.category}
+      </h3>
+      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-yellow/50 to-transparent" />
+    </div>
+
+    <div className="grid xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      {category.skills.map((skill, skillIndex) => (
+        <SkillCard
+          key={skill.name}
+          skill={skill}
+          index={skillIndex}
+        />
+      ))}
+    </div>
+  </motion.div>
+);
+
+// Stats Component
+const StatsSection = () => (
+  <motion.div
+    className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 mb-12"
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, amount: 0.5 }}
+    variants={{
+      hidden: { opacity: 0, y: 50 },
+      visible: { opacity: 1, y: 0 },
+    }}
+    transition={{ duration: 0.6, staggerChildren: 0.1 }}
+  >
+  </motion.div>
+);
+
+const MySkills = () => {
+  return (
+    <section id="skills" className="pt-10 pb-24 px-4 sm:px-6">
+      {/* HEADINGS */}
+      <motion.div
+        className="max-w-4xl mx-auto text-center mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        variants={{
+          hidden: { opacity: 0, y: -30 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6 }}
+      >
+        <p className="font-playfair font-semibold text-4xl md:text-5xl mb-6">
+          MY <span className="text-red">SKILLS</span>
+        </p>
+        <div className="flex justify-center mb-6">
+          <LineGradient width="w-2/3" />
+        </div>
+        <motion.p
+          className="text-grey max-w-2xl mx-auto text-lg"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          A comprehensive toolkit of technologies I work with, organized by
+          category. Each skill is marked with proficiency level based on
+          experience and expertise.
+        </motion.p>
+      </motion.div>
+
+      {/* Stats Overview */}
+      <StatsSection />
+
+      {/* Skills Categories */}
+      <div className="max-w-6xl mx-auto">
+        {skillsByCategory.map((category, index) => (
+          <CategorySection
+            key={category.category}
+            category={category}
+            index={index}
+          />
         ))}
       </div>
     </section>
